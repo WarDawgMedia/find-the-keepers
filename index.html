@@ -820,7 +820,7 @@
               <img
                 id="coverImg"
                 class="cover-poster-img"
-                src="Festive%20Find%20the%20Keepers%20Poster.png"
+                src="https://raw.githubusercontent.com/WarDawgMedia/find-the-keepers/main/Festive%20Find%20the%20Keepers%20Poster.png"
                 alt="Find the Keepers Festive Edition Main Cover"
               />
               <span class="cover-tap-hint">Tap Cover to Start</span>
@@ -1035,24 +1035,21 @@
     };
 
     const COVER_CANDIDATES = [
+      "Festive%20Find%20the%20Keepers%20Poster.png",
+      "https://raw.githubusercontent.com/WarDawgMedia/find-the-keepers/main/Festive%20Find%20the%20Keepers%20Poster.png",
       "Festive Find the Keepers Poster.png",
       "Festive Find the Keepers Poster.jpg",
-      "Festive Find the Keepers Poster.jpeg",
-      "Festive Find the Keepers Poster.webp",
       "festive-cover.png",
-      "festive-cover.jpg",
-      "cover.png",
-      "cover.jpg",
-      "Stoner Easter_ Find the Keepers.png"
+      "cover.png"
     ];
 
     const IMAGE_PATHS = {
       cover: COVER_CANDIDATES[0],
       coverFallback: COVER_CANDIDATES[1],
       rules: "Cannabis Easter Game Rules Poster.png",
-      rulesFallback: "edit-this-image.jpg",
+      rulesFallback: "https://raw.githubusercontent.com/WarDawgMedia/find-the-keepers/main/edit-this-image.jpg",
       scorecard: "Gemini_Generated_Image_c3v5cdc3v5cdc3v5.jpg",
-      scorecardBackground: "Gritty Drum and Bass Graffiti Wall.png"
+      scorecardBackground: "https://raw.githubusercontent.com/WarDawgMedia/find-the-keepers/main/Gritty%20Drum%20and%20Bass%20Graffiti%20Wall.png"
     };
 
     const ADMIN_CREDENTIALS = {
@@ -1170,15 +1167,14 @@
         const tryNextCover = () => {
           if (loadedRealImage) return;
           if (candidateIdx < COVER_CANDIDATES.length) {
-            const candidate = COVER_CANDIDATES[candidateIdx++];
-            coverImg.src = candidate;
+            coverImg.src = COVER_CANDIDATES[candidateIdx++];
           } else {
             coverImg.src = coverProcedural;
           }
         };
         coverImg.addEventListener("error", tryNextCover);
         coverImg.addEventListener("load", () => {
-          if (coverImg.src && !coverImg.src.startsWith("data:")) {
+          if (coverImg.src && !coverImg.src.startsWith("data:") && coverImg.naturalWidth > 0) {
             loadedRealImage = true;
           }
         });
@@ -1207,11 +1203,11 @@
 
       document.getElementById("bookShell").style.setProperty(
         "--scorecard-bg-img",
-        `url("${encodeURI(IMAGE_PATHS.scorecardBackground)}")`
+        `url("${IMAGE_PATHS.scorecardBackground}")`
       );
       document.getElementById("bookShell").style.setProperty(
         "--cover-img",
-        `url("${encodeURI(IMAGE_PATHS.cover)}")`
+        `url("https://raw.githubusercontent.com/WarDawgMedia/find-the-keepers/main/Festive%20Find%20the%20Keepers%20Poster.png")`
       );
     }
 
