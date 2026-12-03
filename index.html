@@ -1035,9 +1035,9 @@
     };
 
     const COVER_CANDIDATES = [
+      "Festive Find the Keepers Poster.png",
       "Festive%20Find%20the%20Keepers%20Poster.png",
       "https://raw.githubusercontent.com/WarDawgMedia/find-the-keepers/main/Festive%20Find%20the%20Keepers%20Poster.png",
-      "Festive Find the Keepers Poster.png",
       "Festive Find the Keepers Poster.jpg",
       "festive-cover.png",
       "cover.png"
@@ -1169,7 +1169,7 @@
           if (candidateIdx < COVER_CANDIDATES.length) {
             coverImg.src = COVER_CANDIDATES[candidateIdx++];
           } else {
-            coverImg.src = coverProcedural;
+            coverImg.src = createProceduralCoverDataUrl();
           }
         };
         coverImg.addEventListener("error", tryNextCover);
