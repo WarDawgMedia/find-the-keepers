@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Find the Keepers — Brumpacks &amp; SuperBudBrosBrum</title>
+  <title>Find the Keepers — Festive Edition • Brumpacks &amp; SuperBudBrosBrum</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #060807;
-      --emerald-950: #04160f;
-      --emerald-900: #08281c;
-      --gold-100: #fff3c4;
+      --bg-dark: #060907;
+      --emerald-950: #051810;
+      --emerald-900: #0a2e1f;
+      --gold-100: #fff5cc;
       --gold-300: #f2c94c;
       --gold-400: #d4af37;
+      --easter-spring: #86efac;
+      --easter-lilac: #e9d5ff;
       --text-main: #f8faf7;
-      --text-muted: #c5d1ca;
-      --panel-bg: rgba(7, 15, 11, 0.9);
-      --panel-card: rgba(9, 20, 15, 0.93);
-      --border-gold: rgba(242, 201, 76, 0.52);
+      --text-muted: #c8d6ce;
+      --panel-bg: rgba(7, 16, 12, 0.91);
+      --panel-card: rgba(10, 22, 16, 0.94);
+      --border-gold: rgba(242, 201, 76, 0.56);
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -47,7 +49,7 @@
 
     .app-wrap {
       width: 100%;
-      max-width: 540px;
+      max-width: min(460px, calc(100vh * 9 / 16));
       margin: 0 auto;
       min-height: 100vh;
       padding: 8px;
@@ -58,11 +60,15 @@
     .book-shell {
       position: relative;
       flex: 1;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: calc(100vh - 16px);
       border-radius: var(--radius-lg);
       border: 1.5px solid var(--border-gold);
       background: radial-gradient(circle at top, var(--emerald-900), var(--bg-dark) 75%);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
     }
@@ -111,14 +117,15 @@
       gap: 6px;
     }
 
-    .player-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
+    .easter-tag {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
       border-radius: 999px;
-      background: rgba(242, 201, 76, 0.14);
-      border: 1px solid rgba(242, 201, 76, 0.45);
-      color: var(--gold-100);
+      color: #071910;
+      background: linear-gradient(180deg, #bbf7d0, #86efac);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       white-space: nowrap;
     }
 
@@ -138,18 +145,25 @@
     .page-stage {
       flex: 1;
       padding: 12px;
+      display: flex;
+      flex-direction: column;
     }
 
     .page {
       display: none;
+      flex: 1;
     }
 
     .page.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
     }
 
     .artwork-card {
       position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-gold);
       overflow: hidden;
@@ -163,7 +177,9 @@
     }
 
     .cover-full-trigger {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
       width: 100%;
       padding: 0;
       margin: 0;
@@ -171,6 +187,15 @@
       background: transparent;
       cursor: pointer;
       text-align: center;
+    }
+
+    .cover-full-trigger img.cover-poster-img {
+      display: block;
+      width: 100%;
+      flex: 1;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: #050a07;
     }
 
     .cover-tap-hint {
@@ -548,7 +573,7 @@
 
     .thank-you-card {
       width: 100%;
-      max-width: 500px;
+      max-width: min(440px, calc(100vh * 9 / 16));
       padding: 24px 18px;
       border-radius: var(--radius-lg);
       border: 2px solid var(--gold-300);
@@ -694,6 +719,73 @@
       font-size: 0.92rem;
     }
 
+    .admin-delete-player-btn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      min-height: 30px;
+      border-radius: var(--radius-sm);
+      color: #fecaca;
+      background: rgba(127, 29, 29, 0.55);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      cursor: pointer;
+    }
+
+    .admin-delete-player-btn:hover {
+      background: rgba(185, 28, 28, 0.8);
+      border-color: #fca5a5;
+    }
+
+    .admin-delete-player-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .admin-confirm-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      font-size: 0.82rem;
+      color: #fecaca;
+    }
+
+    .admin-confirm-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-mini-btn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.07em;
+      padding: 4px 10px;
+      min-height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .admin-mini-btn.confirm {
+      background: #dc2626;
+      color: #fff;
+      border-color: #fca5a5;
+    }
+
+    .admin-mini-btn.cancel {
+      background: rgba(10, 26, 19, 0.9);
+      color: var(--gold-100);
+      border-color: var(--border-gold);
+    }
+
     .stack {
       display: grid;
       gap: 8px;
@@ -714,6 +806,7 @@
       <header class="topbar">
         <span class="brand-tag">Find the Keepers</span>
         <div class="topbar-right">
+          <span class="easter-tag">Festive Hunt</span>
           <span class="player-badge" id="topPlayerBadge">ID: ---</span>
           <button type="button" class="admin-trigger-btn" id="openAdminBtn">Admin</button>
         </div>
@@ -723,9 +816,14 @@
         <!-- PAGE 1: MAIN COVER -->
         <section class="page active" id="page-cover" aria-label="Main Cover">
           <div class="artwork-card">
-            <button type="button" class="cover-full-trigger" id="openFromCoverBtn" aria-label="Open Find the Keepers">
-              <img id="coverImg" alt="Find the Keepers Main Cover" />
-              <span class="cover-tap-hint">Tap Cover to Open</span>
+            <button type="button" class="cover-full-trigger" id="openFromCoverBtn" aria-label="Open Find the Keepers Festive Edition">
+              <img
+                id="coverImg"
+                class="cover-poster-img"
+                src="Festive%20Find%20the%20Keepers%20Poster.png"
+                alt="Find the Keepers Festive Edition Main Cover"
+              />
+              <span class="cover-tap-hint">Tap Cover to Start</span>
             </button>
           </div>
         </section>
@@ -733,7 +831,25 @@
         <!-- PAGE 2: THE RULES -->
         <section class="page" id="page-rules" aria-label="The Rules">
           <div class="artwork-card">
-            <img id="rulesImg" alt="Find the Keepers The Rules" />
+            <video
+              id="rulesVideo"
+              class="rules-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              webkit-playsinline
+              preload="auto"
+              poster="Cannabis%20Easter%20Game%20Rules%20Poster.png"
+              aria-label="Find the Keepers The Rules Video"
+            >
+              <source src="Animated%20rules%20poster%20vertical.mp4" type="video/mp4" />
+              <source src="Vertical%20Easter%20rules%20animation.mp4" type="video/mp4" />
+              <source src="Animated%20rabbit%20smoking%20poster.mp4" type="video/mp4" />
+              <source src="Cannabis%20Easter%20Game%20Rules%20Poster.png" type="video/mp4" />
+              <source src="rules.mp4" type="video/mp4" />
+            </video>
+            <img id="rulesImg" alt="Find the Keepers The Rules" style="display: none;" />
           </div>
           <div class="rules-overlay-actions">
             <button type="button" class="btn btn-gold" id="startScorecardBtn">Start Scorecard</button>
@@ -884,6 +1000,7 @@
             </div>
           </div>
 
+          <div id="adminActionBanner" class="alert-box" style="display: none;"></div>
           <div id="adminSubmissionsContainer"></div>
 
           <div class="stack">
@@ -917,9 +1034,23 @@
       tableName: "submissions"
     };
 
+    const COVER_CANDIDATES = [
+      "Festive Find the Keepers Poster.png",
+      "Festive Find the Keepers Poster.jpg",
+      "Festive Find the Keepers Poster.jpeg",
+      "Festive Find the Keepers Poster.webp",
+      "festive-cover.png",
+      "festive-cover.jpg",
+      "cover.png",
+      "cover.jpg",
+      "Stoner Easter_ Find the Keepers.png"
+    ];
+
     const IMAGE_PATHS = {
-      cover: "edit-this-image (1).jpg",
-      rules: "edit-this-image.jpg",
+      cover: COVER_CANDIDATES[0],
+      coverFallback: COVER_CANDIDATES[1],
+      rules: "Cannabis Easter Game Rules Poster.png",
+      rulesFallback: "edit-this-image.jpg",
       scorecard: "Gemini_Generated_Image_c3v5cdc3v5cdc3v5.jpg",
       scorecardBackground: "Gritty Drum and Bass Graffiti Wall.png"
     };
@@ -929,11 +1060,194 @@
       password: "Brumpacks1"
     };
 
+    function createProceduralCoverDataUrl() {
+      const c = document.createElement("canvas");
+      c.width = 540;
+      c.height = 960;
+      const ctx = c.getContext("2d");
+
+      const bg = ctx.createRadialGradient(270, 380, 40, 270, 480, 620);
+      bg.addColorStop(0, "#123b26");
+      bg.addColorStop(0.55, "#07170f");
+      bg.addColorStop(1, "#040705");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 540, 960);
+
+      ctx.strokeStyle = "#f2c94c";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, 504, 924);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#86efac";
+      ctx.font = "bold 28px 'Bebas Neue', sans-serif";
+      ctx.fillText("FIND THE KEEPERS • BRUMPACKS & SUPERBUDBROSBRUM", 270, 120);
+
+      ctx.fillStyle = "#ffe58f";
+      ctx.font = "bold 96px 'Bebas Neue', sans-serif";
+      ctx.fillText("FIND THE", 270, 370);
+      ctx.fillText("KEEPERS", 270, 470);
+
+      ctx.fillStyle = "#09281c";
+      ctx.strokeStyle = "#f2c94c";
+      ctx.lineWidth = 3;
+      ctx.fillRect(145, 535, 250, 68);
+      ctx.strokeRect(145, 535, 250, 68);
+
+      ctx.fillStyle = "#fff5cc";
+      ctx.font = "bold 42px 'Bebas Neue', sans-serif";
+      ctx.fillText("OPEN", 270, 582);
+
+      return c.toDataURL("image/png");
+    }
+
+    function createProceduralRulesDataUrl() {
+      const c = document.createElement("canvas");
+      c.width = 540;
+      c.height = 960;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#060b08";
+      ctx.fillRect(0, 0, 540, 960);
+
+      ctx.strokeStyle = "#f2c94c";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(18, 18, 504, 924);
+
+      ctx.fillStyle = "#f2c94c";
+      ctx.font = "bold 56px 'Bebas Neue', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("THE RULES", 270, 110);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8faf7";
+      ctx.font = "20px 'Plus Jakarta Sans', sans-serif";
+      const lines = [
+        "1. Your unique Player ID is generated automatically.",
+        "2. Review all 15 strains and pick KEEP or GET RID.",
+        "3. Add optional guesses/notes for each strain.",
+        "4. Review your summary and submit your scorecard.",
+        "5. Tap Start Scorecard below to begin."
+      ];
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, 44, 220 + idx * 82);
+      });
+
+      return c.toDataURL("image/png");
+    }
+
+    function applyImages() {
+      const coverImg = document.getElementById("coverImg");
+      const rulesImg = document.getElementById("rulesImg");
+      const rulesVideo = document.getElementById("rulesVideo");
+      const scorecardBannerImg = document.getElementById("scorecardBannerImg");
+
+      const coverProcedural = createProceduralCoverDataUrl();
+      const rulesProcedural = createProceduralRulesDataUrl();
+
+      function attachImageWithFallback(imgEl, primarySrc, secondarySrc, finalProceduralSrc) {
+        let stage = 0;
+        imgEl.addEventListener("error", () => {
+          stage += 1;
+          if (stage === 1 && secondarySrc) {
+            imgEl.src = secondarySrc;
+          } else if (stage === 2 && finalProceduralSrc) {
+            imgEl.src = finalProceduralSrc;
+          } else {
+            imgEl.style.display = "none";
+          }
+        });
+        imgEl.src = primarySrc;
+      }
+
+      scorecardBannerImg.addEventListener("error", () => {
+        scorecardBannerImg.style.display = "none";
+      });
+
+      if (coverImg) {
+        coverImg.style.display = "block";
+        let candidateIdx = 0;
+        let loadedRealImage = false;
+        const tryNextCover = () => {
+          if (loadedRealImage) return;
+          if (candidateIdx < COVER_CANDIDATES.length) {
+            const candidate = COVER_CANDIDATES[candidateIdx++];
+            coverImg.src = candidate;
+          } else {
+            coverImg.src = coverProcedural;
+          }
+        };
+        coverImg.addEventListener("error", tryNextCover);
+        coverImg.addEventListener("load", () => {
+          if (coverImg.src && !coverImg.src.startsWith("data:")) {
+            loadedRealImage = true;
+          }
+        });
+        tryNextCover();
+      }
+
+      attachImageWithFallback(rulesImg, IMAGE_PATHS.rules, IMAGE_PATHS.rulesFallback, rulesProcedural);
+      scorecardBannerImg.src = IMAGE_PATHS.scorecard;
+
+      if (rulesVideo) {
+        rulesVideo.muted = true;
+        rulesVideo.play().catch(() => {});
+        rulesVideo.addEventListener("error", () => {
+          rulesVideo.style.display = "none";
+          rulesImg.style.display = "block";
+        });
+        const rSources = Array.from(rulesVideo.querySelectorAll("source"));
+        if (rSources.length) {
+          const lastRSource = rSources[rSources.length - 1];
+          lastRSource.addEventListener("error", () => {
+            rulesVideo.style.display = "none";
+            rulesImg.style.display = "block";
+          });
+        }
+      }
+
+      document.getElementById("bookShell").style.setProperty(
+        "--scorecard-bg-img",
+        `url("${encodeURI(IMAGE_PATHS.scorecardBackground)}")`
+      );
+      document.getElementById("bookShell").style.setProperty(
+        "--cover-img",
+        `url("${encodeURI(IMAGE_PATHS.cover)}")`
+      );
+    }
+
+    function createUniquePlayerId() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = new Uint8Array(6);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < 6; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      let code = "";
+      for (let i = 0; i < 6; i++) code += chars[bytes[i] % chars.length];
+      return `FTK-${code}`;
+    }
+
     const TOTAL_STRAINS = 15;
     const PLAYER_ID_KEY = "ftk_player_id_v3";
     const DRAFT_KEY_PREFIX = "ftk_draft_v3_";
     const SUBMISSIONS_LIST_KEY = "ftk_admin_submissions_v3";
     const ADMIN_AUTH_SESSION_KEY = "ftk_admin_authed_v3";
+
+    function getPlayerId() {
+      try {
+        let pid = localStorage.getItem(PLAYER_ID_KEY);
+        if (!pid) {
+          pid = createUniquePlayerId();
+          localStorage.setItem(PLAYER_ID_KEY, pid);
+        }
+        return pid;
+      } catch {
+        return createUniquePlayerId();
+      }
+    }
+
+    const playerId = getPlayerId();
 
     function isCloudBackendEnabled() {
       return Boolean(BACKEND_CONFIG.supabaseUrl && BACKEND_CONFIG.supabaseAnonKey);
@@ -963,59 +1277,6 @@
       }
       return headers;
     }
-
-    function applyImages() {
-      const coverImg = document.getElementById("coverImg");
-      const rulesImg = document.getElementById("rulesImg");
-      const scorecardBannerImg = document.getElementById("scorecardBannerImg");
-
-      [coverImg, rulesImg, scorecardBannerImg].forEach((img) => {
-        img.addEventListener("error", () => {
-          img.style.display = "none";
-        });
-      });
-
-      coverImg.src = IMAGE_PATHS.cover;
-      rulesImg.src = IMAGE_PATHS.rules;
-      scorecardBannerImg.src = IMAGE_PATHS.scorecard;
-
-      document.getElementById("bookShell").style.setProperty(
-        "--cover-img",
-        `url("${encodeURI(IMAGE_PATHS.cover)}")`
-      );
-      document.getElementById("bookShell").style.setProperty(
-        "--scorecard-bg-img",
-        `url("${encodeURI(IMAGE_PATHS.scorecardBackground)}")`
-      );
-    }
-
-    function createUniquePlayerId() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const bytes = new Uint8Array(6);
-      if (window.crypto && window.crypto.getRandomValues) {
-        window.crypto.getRandomValues(bytes);
-      } else {
-        for (let i = 0; i < 6; i++) bytes[i] = Math.floor(Math.random() * 256);
-      }
-      let code = "";
-      for (let i = 0; i < 6; i++) code += chars[bytes[i] % chars.length];
-      return `FTK-${code}`;
-    }
-
-    function getPlayerId() {
-      try {
-        let pid = localStorage.getItem(PLAYER_ID_KEY);
-        if (!pid) {
-          pid = createUniquePlayerId();
-          localStorage.setItem(PLAYER_ID_KEY, pid);
-        }
-        return pid;
-      } catch {
-        return createUniquePlayerId();
-      }
-    }
-
-    const playerId = getPlayerId();
 
     function makeFreshStrains() {
       return Array.from({ length: TOTAL_STRAINS }, (_, i) => ({
@@ -1069,6 +1330,13 @@
           all.unshift(record);
         }
         localStorage.setItem(SUBMISSIONS_LIST_KEY, JSON.stringify(all));
+      } catch {}
+    }
+
+    function deleteLocalSubmissionById(targetPlayerId) {
+      try {
+        const filtered = getLocalSubmissions().filter((item) => item.playerId !== targetPlayerId);
+        localStorage.setItem(SUBMISSIONS_LIST_KEY, JSON.stringify(filtered));
       } catch {}
     }
 
@@ -1209,6 +1477,36 @@
       };
     }
 
+    async function deleteSingleSubmissionInBackend(targetPlayerId) {
+      deleteLocalSubmissionById(targetPlayerId);
+      if (!isCloudBackendEnabled()) return;
+
+      const client = getSupabaseClient();
+      if (client) {
+        const { error } = await client
+          .from(BACKEND_CONFIG.tableName)
+          .delete()
+          .eq("player_id", targetPlayerId);
+        if (error) {
+          throw new Error(`Cloud delete failed: ${error.message}`);
+        }
+        return;
+      }
+
+      const baseUrl = BACKEND_CONFIG.supabaseUrl.replace(/\/+$/, "");
+      const endpoint = `${baseUrl}/rest/v1/${BACKEND_CONFIG.tableName}?player_id=eq.${encodeURIComponent(targetPlayerId)}`;
+
+      const res = await fetch(endpoint, {
+        method: "DELETE",
+        headers: buildSupabaseHeaders(false)
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(`Cloud delete failed (${res.status}): ${errText}`);
+      }
+    }
+
     async function clearSubmissionsInBackend() {
       try {
         localStorage.removeItem(SUBMISSIONS_LIST_KEY);
@@ -1245,6 +1543,24 @@
     let strains = loadPlayerDraft();
     let adminSubmissionsCache = [];
     const adminSelectedStrainByPlayer = {};
+    let pendingDeletePlayerId = null;
+    let pendingClearAllConfirm = false;
+
+    function showAdminBanner(message, isError = false) {
+      const banner = document.getElementById("adminActionBanner");
+      if (!banner) return;
+      banner.style.display = "block";
+      banner.className = `alert-box ${isError ? "alert-warn" : "alert-ok"}`;
+      banner.textContent = message;
+    }
+
+    function hideAdminBanner() {
+      const banner = document.getElementById("adminActionBanner");
+      if (banner) {
+        banner.style.display = "none";
+        banner.textContent = "";
+      }
+    }
 
     function syncPlayerIdLabels() {
       document.getElementById("topPlayerBadge").textContent = `ID: ${playerId}`;
@@ -1257,6 +1573,12 @@
       document.querySelectorAll(".page").forEach((sec) => {
         sec.classList.toggle("active", sec.id === pageId);
       });
+
+      const rulesVideo = document.getElementById("rulesVideo");
+      if (rulesVideo && pageId === "page-rules") {
+        rulesVideo.muted = true;
+        rulesVideo.play().catch(() => {});
+      }
 
       const bookShell = document.getElementById("bookShell");
       bookShell.classList.toggle("scorecard-backdrop", pageId === "page-scorecard");
@@ -1499,6 +1821,7 @@
         .map((sub, subIdx) => {
           const selectedNum = adminSelectedStrainByPlayer[sub.playerId] || 1;
           const details = getStrainDetailsForPlayer(sub, selectedNum);
+          const isConfirming = pendingDeletePlayerId === sub.playerId;
 
           return `
             <div class="admin-player-card" data-sub-idx="${subIdx}">
@@ -1508,12 +1831,44 @@
                   <strong style="font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--gold-100);letter-spacing:0.06em;margin-left:6px;">${escapeHtml(sub.playerId)}</strong>
                   <div style="font-size:0.74rem;color:var(--text-muted);">${new Date(sub.submittedAt).toLocaleString()}</div>
                 </div>
-                <div style="font-size:0.8rem;">
-                  <span style="color:#4ade80;font-weight:700;">Keep: ${sub.keepCount}</span> ·
-                  <span style="color:#f87171;font-weight:700;">Get Rid: ${sub.getRidCount}</span> ·
-                  <span style="color:var(--gold-300);">Left: ${sub.unansweredCount}</span>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.8rem;">
+                  <span>
+                    <span style="color:#4ade80;font-weight:700;">Keep: ${sub.keepCount}</span> ·
+                    <span style="color:#f87171;font-weight:700;">Get Rid: ${sub.getRidCount}</span> ·
+                    <span style="color:var(--gold-300);">Left: ${sub.unansweredCount}</span>
+                  </span>
+                  <button
+                    type="button"
+                    class="admin-delete-player-btn"
+                    data-player-id="${escapeHtml(sub.playerId)}"
+                    aria-label="Delete submission for ${escapeHtml(sub.playerId)}"
+                  >
+                    Delete
+                  </button>
                 </div>
               </div>
+
+              ${isConfirming ? `
+                <div class="admin-confirm-bar">
+                  <span>Delete <strong>${escapeHtml(sub.playerId)}</strong> permanently?</span>
+                  <div class="admin-confirm-actions">
+                    <button
+                      type="button"
+                      class="admin-mini-btn confirm"
+                      data-confirm-delete="${escapeHtml(sub.playerId)}"
+                    >
+                      Yes, Delete
+                    </button>
+                    <button
+                      type="button"
+                      class="admin-mini-btn cancel"
+                      data-cancel-delete="true"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              ` : ""}
 
               <div class="admin-inspector-row">
                 <div class="admin-inspector-controls">
@@ -1567,10 +1922,45 @@
           saveLocalSubmission(sub);
         });
       });
+
+      container.querySelectorAll(".admin-delete-player-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pendingDeletePlayerId = btn.dataset.playerId;
+          renderAdminSubmissions(adminSubmissionsCache);
+        });
+      });
+
+      container.querySelectorAll("[data-cancel-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pendingDeletePlayerId = null;
+          renderAdminSubmissions(adminSubmissionsCache);
+        });
+      });
+
+      container.querySelectorAll("[data-confirm-delete]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.dataset.confirmDelete;
+          btn.disabled = true;
+          btn.textContent = "Deleting...";
+          try {
+            await deleteSingleSubmissionInBackend(targetId);
+            pendingDeletePlayerId = null;
+            delete adminSelectedStrainByPlayer[targetId];
+            adminSubmissionsCache = adminSubmissionsCache.filter((item) => item.playerId !== targetId);
+            renderAdminSubmissions(adminSubmissionsCache);
+            showAdminBanner(`Deleted submission for ${targetId}.`, false);
+          } catch (err) {
+            pendingDeletePlayerId = null;
+            renderAdminSubmissions(adminSubmissionsCache);
+            showAdminBanner(`Could not delete ${targetId} from cloud (${err.message}). Make sure Supabase DELETE policy is enabled.`, true);
+          }
+        });
+      });
     }
 
     async function loadAndRenderAdminDashboard() {
       const badge = document.getElementById("adminStorageModeBadge");
+      pendingDeletePlayerId = null;
       document.getElementById("adminSubmissionsContainer").innerHTML =
         `<div class="panel" style="text-align:center;color:var(--gold-300);">Loading submissions...</div>`;
 
@@ -1581,8 +1971,7 @@
       } catch (err) {
         adminSubmissionsCache = getLocalSubmissions().map(normalizeRecord);
         badge.textContent = "Storage: Local Browser (Cloud Error)";
-        document.getElementById("adminSubmissionsContainer").innerHTML =
-          `<div class="alert-box alert-warn" style="margin-bottom:10px;">${escapeHtml(err.message)}</div>`;
+        showAdminBanner(err.message, true);
       }
 
       renderAdminSubmissions(adminSubmissionsCache);
@@ -1654,6 +2043,7 @@
     // Admin login & controls
     document.getElementById("openAdminBtn").addEventListener("click", () => {
       thankYouOverlay.classList.remove("open");
+      hideAdminBanner();
       document.getElementById("adminLoginError").textContent = "";
       if (isAdminAuthed()) {
         showPage("page-admin-dashboard");
@@ -1719,17 +2109,38 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `find-the-keepers-results-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `find-the-keepers-festive-results-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
 
     document.getElementById("clearAllSubmissionsBtn").addEventListener("click", async () => {
-      if (confirm("Delete all saved player submissions?")) {
-        try {
-          await clearSubmissionsInBackend();
-        } catch {}
-        loadAndRenderAdminDashboard();
+      const btn = document.getElementById("clearAllSubmissionsBtn");
+      if (!pendingClearAllConfirm) {
+        pendingClearAllConfirm = true;
+        btn.textContent = "Tap Again to Confirm Clear All";
+        showAdminBanner("Tap 'Tap Again to Confirm Clear All' to permanently delete every submission.", true);
+        setTimeout(() => {
+          if (pendingClearAllConfirm) {
+            pendingClearAllConfirm = false;
+            btn.textContent = "Clear Saved Submissions";
+          }
+        }, 5000);
+        return;
+      }
+
+      pendingClearAllConfirm = false;
+      btn.disabled = true;
+      btn.textContent = "Clearing...";
+      try {
+        await clearSubmissionsInBackend();
+        await loadAndRenderAdminDashboard();
+        showAdminBanner("All saved submissions cleared.", false);
+      } catch (err) {
+        showAdminBanner(`Clear failed: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Clear Saved Submissions";
       }
     });
 
